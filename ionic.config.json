@@ -1,0 +1,7 @@
+{
+  "name": "proyectoexamenPH",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
