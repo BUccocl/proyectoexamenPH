@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Avisos Comunitarios Peor es Nada</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-list *ngIf="avisos.length > 0">
+    <app-aviso-item 
+      *ngFor="let aviso of avisos" 
+      [aviso]="aviso"
+      (onDelete)="abrirConfirmacionEliminar(aviso)">
+    </app-aviso-item>
+  </ion-list>
+
+  <div *ngIf="avisos.length === 0" class="ion-text-center ion-padding">
+    <p>No hay avisos publicados en este momento por la comunidad.</p>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/nuevo-aviso">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="danger">
+          <ion-title>Confirmar Eliminación</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      
+      <ion-content class="ion-padding ion-text-center">
+        <h3>¿Estás seguro de que quieres quitar esta publicación?</h3>
+        <p>El aviso sobre "<strong>{{ avisoSeleccionado?.titulo }}</strong>" se borrará permanentemente.</p>
+        
+        <div class="ion-margin-top" style="display: flex; justify-content: space-around;">
+          <ion-button color="medium" fill="solid" (click)="cerrarModal()">Cancelar</ion-button>
+          <ion-button color="danger" fill="solid" (click)="confirmarEliminar()">Confirmar Borrado</ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

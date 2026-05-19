@@ -1,0 +1,47 @@
+<form [formGroup]="avisoForm" (ngSubmit)="enviarFormulario()">
+  
+  <ion-item>
+    <ion-label position="floating">Título del Aviso</ion-label>
+    <ion-input formControlName="titulo" type="text"></ion-input>
+  </ion-item>
+  <div class="error-container" *ngIf="avisoForm.get('titulo')?.touched && avisoForm.get('titulo')?.invalid">
+    <small style="color: var(--ion-color-danger);" *ngIf="avisoForm.get('titulo')?.errors?.['required']">El título es obligatorio.</small>
+    <small style="color: var(--ion-color-danger);" *ngIf="avisoForm.get('titulo')?.errors?.['minlength']">Mínimo ha de tener 5 caracteres.</small>
+  </div>
+
+  <ion-item>
+    <ion-label position="floating">Tipo de Aviso</ion-label>
+    <ion-select formControlName="tipo" placeholder="Seleccione una opción">
+      <ion-select-option value="Mascota">Mascota Perdida/Encontrada</ion-select-option>
+      <ion-select-option value="Documento">Hallazgo de Documentos</ion-select-option>
+      <ion-select-option value="Seguridad">Situación de Riesgo / Seguridad</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <div class="error-container" *ngIf="avisoForm.get('tipo')?.touched && avisoForm.get('tipo')?.invalid">
+    <small style="color: var(--ion-color-danger);">Debe categorizar el aviso.</small>
+  </div>
+
+  <ion-item>
+    <ion-label position="floating">Descripción detallada</ion-label>
+    <ion-textarea formControlName="descripcion" rows="4"></ion-textarea>
+  </ion-item>
+  <div class="error-container" *ngIf="avisoForm.get('descripcion')?.touched && avisoForm.get('descripcion')?.invalid">
+    <small style="color: var(--ion-color-danger);" *ngIf="avisoForm.get('descripcion')?.errors?.['required']">La descripción es obligatoria.</small>
+    <small style="color: var(--ion-color-danger);" *ngIf="avisoForm.get('descripcion')?.errors?.['minlength']">Escriba una descripción más amplia (mínimo 20 caracteres).</small>
+  </div>
+
+  <div class="ion-text-center ion-margin-top">
+    <ion-button type="button" fill="outline" color="secondary" (click)="capturarFoto()">
+      <ion-icon slot="start" name="camera"></ion-icon>
+      Capturar Foto con Cámara
+    </ion-button>
+    
+    <div *ngIf="fotoCapturada" class="ion-margin-top">
+      <img [src]="fotoCapturada" style="max-width: 100%; max-height: 220px; border-radius: 12px; border: 1px solid #ccc;" />
+    </div>
+  </div>
+
+  <ion-button expand="block" type="submit" [disabled]="avisoForm.invalid" class="ion-margin-top">
+    Publicar Aviso Ahora
+  </ion-button>
+</form>

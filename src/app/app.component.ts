@@ -1,11 +1,17 @@
 import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { IonicModule } from '@ionic/angular';
+import { defineCustomElements as defineCustomElementsPwa } from '@ionic/pwa-elements/loader';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet],
+  styleUrls: ['app.component.scss'],
+  standalone: true,
+  imports: [IonicModule],
 })
 export class AppComponent {
-  constructor() {}
+
+  constructor() {
+    defineCustomElementsPwa(window);
+  }
 }

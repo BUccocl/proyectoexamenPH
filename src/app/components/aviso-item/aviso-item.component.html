@@ -1,0 +1,22 @@
+<ion-card>
+  <img *ngIf="aviso?.foto" [src]="aviso.foto" alt="Imagen adjunta al aviso" />
+  
+  <ion-card-header>
+    <ion-card-subtitle color="secondary">
+      {{ aviso?.tipo | uppercase }}
+    </ion-card-subtitle>
+    <ion-card-title>{{ aviso?.titulo }}</ion-card-title>
+    <ion-note>
+      Fecha: {{ aviso?.fecha | date:'dd/MM/yyyy, hh:mm a' }}
+    </ion-note>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>{{ aviso?.descripcion }}</p>
+    <div class="ion-text-end">
+      <ion-button color="danger" fill="clear" (click)="notificarEliminacion()">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>
